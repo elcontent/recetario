@@ -144,6 +144,23 @@ h1, h2, h3 { font-weight: 700; line-height: 1.1; letter-spacing: -0.025em; }
 
 /* ----------------------------------------------------------------- cabecera */
 
+/* Franja superior difuminada: aparece al hacer scroll y desenfoca lo que
+   pasa por detrás de la barra, desvaneciéndose hacia abajo. */
+.difuminado-superior {
+  position: fixed;
+  z-index: 40;
+  inset: 0 0 auto;
+  height: calc(clamp(0.6rem, 1.4vw, 1.1rem) + 64px + 2.5rem);
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.con-scroll .difuminado-superior { opacity: 1; }
+
 .cabecera {
   position: fixed;
   z-index: 50;
@@ -619,7 +636,7 @@ h1, h2, h3 { font-weight: 700; line-height: 1.1; letter-spacing: -0.025em; }
   .hero { padding: 0; background: none; color: #000; }
   .hero .receta-cat, .receta-desc, .ficha dt { color: #555; }
   .ficha div { background: none; border: 1px solid #ddd; box-shadow: none; }
-  .fondo, .cabecera, .volver, .acciones, .pie, .etiquetas { display: none; }
+  .fondo, .difuminado-superior, .cabecera, .volver, .acciones, .pie, .etiquetas { display: none; }
   .receta-panel, .receta table, .receta blockquote, .ficha div {
     background: none; box-shadow: none; border: 1px solid #ddd;
     -webkit-backdrop-filter: none; backdrop-filter: none;
