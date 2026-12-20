@@ -16,8 +16,8 @@ const ordenOriginal = tarjetas.map((t) => t.dataset.slug);
 const chips = [...document.querySelectorAll(".chip")];
 
 // Ajustes de relevancia de la búsqueda semántica (similitud coseno con e5).
-const UMBRAL_SEMANTICO = 0.82; // por debajo, solo se muestra si coincide alguna palabra
-const MARGEN_SOBRE_MEJOR = 0.035; // también se muestran las que estén cerca de la mejor
+const UMBRAL_SEMANTICO = 0.79; // por debajo, solo se muestra si coincide alguna palabra
+const MARGEN_SOBRE_MEJOR = 0.02; // también se muestran las que estén muy cerca de la mejor
 
 const VACIAS = new Set(
   "a al algo alguna algun con de del el en es la las lo los me mi para por que se sin su un una unas unos y o hacer receta recetas plato platos".split(" ")
