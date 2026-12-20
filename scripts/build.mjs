@@ -118,6 +118,11 @@ async function leerRecetas() {
     const slug = data.slug || path.basename(archivo, ".md");
     if (slugs.has(slug)) throw new Error(`${relativo}: el slug "${slug}" está repetido`);
     slugs.add(slug);
+    if (data.imagen) {
+      await fs.access(path.join(PUBLIC, "imagenes", data.imagen)).catch(() => {
+        throw new Error(`${relativo}: no existe la imagen public/imagenes/${data.imagen}`);
+      });
+    }
     const fecha = data.fecha instanceof Date ? data.fecha.toISOString().slice(0, 10) : String(data.fecha || "");
     recetas.push({
       slug,
@@ -127,6 +132,7 @@ async function leerRecetas() {
       categoria: data.categoria,
       categoriaSlug: slugify(data.categoria),
       icono: data.icono || ICONOS[data.categoria] || ICONO_POR_DEFECTO,
+      imagen: data.imagen || "",
       etiquetas: data.etiquetas || [],
       raciones: data.raciones || "",
       tiempo: data.tiempo || "",
@@ -141,7 +147,7 @@ async function leerRecetas() {
 
 // ---------------------------------------------------------------- plantillas
 
-function layout({ titulo, descripcion, raiz, cuerpo, scripts = "", claseBody = "", canonico }) {
+function layout({ titulo, descripcion, raiz, cuerpo, scripts = "", claseBody = "", canonico, imagen }) {
   return `<!doctype html>
 <html lang="es">
 <head>
@@ -154,17 +160,24 @@ function layout({ titulo, descripcion, raiz, cuerpo, scripts = "", claseBody = "
 <meta property="og:type" content="website">
 <meta property="og:url" content="${escapar(canonico)}">
 <link rel="canonical" href="${escapar(canonico)}">
-<meta name="theme-color" content="#f6efe4">
+${imagen ? `<meta property="og:image" content="${escapar(`${SITIO.url}/imagenes/${imagen}`)}">\n` : ""}
+<meta name="theme-color" content="#f3ece6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14110f" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 <link rel="icon" href="${raiz}favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${raiz}assets/styles.css">
 <!-- Vercel Web Analytics (sin cookies). Solo funciona desplegado en Vercel. -->
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body class="${claseBody}">
+<div class="fondo" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<nav class="barra" aria-label="Principal">
+  <a class="marca" href="${raiz}"><span class="marca-logo" aria-hidden="true">J&amp;Y</span> Recetario</a>
+</nav>
 ${cuerpo}
 <footer class="pie">
   <p>Hecho con cariño en nuestra cocina · <a href="${raiz}">${escapar(SITIO.titulo)}</a></p>
@@ -227,7 +240,7 @@ function tarjeta(r) {
     .map((m) => `<span>${m}</span>`)
     .join("");
   return `    <a class="tarjeta cat-${r.categoriaSlug}" href="recetas/${r.slug}/" data-slug="${r.slug}" data-categoria="${r.categoriaSlug}">
-      <div class="tarjeta-portada"><span class="tarjeta-icono" aria-hidden="true">${r.icono}</span></div>
+      <div class="tarjeta-portada${r.imagen ? " con-foto" : ""}">${r.imagen ? `<img src="imagenes/${escapar(r.imagen)}" alt="" loading="lazy" decoding="async">` : `<span class="tarjeta-icono" aria-hidden="true">${r.icono}</span>`}</div>
       <div class="tarjeta-cuerpo">
         <p class="tarjeta-cat">${escapar(r.categoria)}</p>
         <h2>${escapar(r.titulo)}</h2>
@@ -254,6 +267,7 @@ function paginaReceta(r) {
     descripcion: r.descripcion,
     raiz,
     canonico: `${SITIO.url}/recetas/${r.slug}/`,
+    imagen: r.imagen,
     claseBody: `receta-pagina cat-${r.categoriaSlug}`,
     cuerpo: `
 <header class="receta-cabecera">
@@ -270,7 +284,8 @@ function paginaReceta(r) {
   </div>
 </header>
 <main class="contenedor estrecho">
-  <article class="receta" data-slug="${r.slug}">
+  ${r.imagen ? `<figure class="receta-foto"><img src="${raiz}imagenes/${escapar(r.imagen)}" alt="${escapar(r.titulo)}"></figure>` : ""}
+  <article class="receta receta-panel" data-slug="${r.slug}">
 ${html}
   </article>
   ${etiquetas ? `<ul class="etiquetas" aria-label="Etiquetas">${etiquetas}</ul>` : ""}
@@ -282,6 +297,7 @@ ${html}
       name: r.titulo,
       description: r.descripcion,
       recipeCategory: r.categoria,
+      image: r.imagen ? `${SITIO.url}/imagenes/${r.imagen}` : undefined,
       keywords: r.etiquetas.join(", "),
       recipeYield: r.raciones || undefined,
       author: { "@type": "Person", name: "Jordi" },

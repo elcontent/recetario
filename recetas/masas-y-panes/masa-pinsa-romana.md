@@ -2,6 +2,7 @@
 titulo: Masa de pinsa romana
 descripcion: Masa ovalada de alta hidratación (72 %) hecha solo con harina de fuerza, con pliegues y fermentación lenta en nevera.
 categoria: Masas y panes
+imagen: masa-pinsa-romana.jpg
 etiquetas: [pinsa, pizza, masa, italiana, fermentación en frío, alta hidratación]
 raciones: 2 pinsas de 30 × 20 cm
 tiempo: 2 h de trabajo + 24 h en nevera
