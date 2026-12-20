@@ -31,6 +31,7 @@ titulo: Nombre de la receta
 descripcion: Una o dos frases que la resuman (sale en la tarjeta).
 categoria: Carnes            # Carnes, Masas y panes, Postres, Pescados y mariscos…
 icono: 🍖                     # opcional; si no, el de la categoría
+imagen: nombre-de-la-receta.jpg  # opcional; foto en public/imagenes/
 etiquetas: [cerdo, horno, cena]
 raciones: 2 personas
 tiempo: 45 min
