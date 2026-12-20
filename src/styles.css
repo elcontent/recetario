@@ -71,12 +71,13 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-/* El fondo del documento es el color de la cabecera: al tirar hacia abajo
-   desde arriba (rebote en iOS/macOS) se ve ese color y no un hueco blanco.
-   El pie usa el mismo color, así que el rebote inferior también encaja. */
+/* Igual que echarraices.es: el documento no tiene un color sólido propio.
+   Safari en iPhone pinta la zona de la barra de estado y de la dirección con
+   el fondo del documento; si es opaco, se ve una franja de color fija. Sin
+   él, el contenido pasa por detrás difuminado. theme-color da el tono de la
+   cabecera al navegador. */
 html {
   -webkit-text-size-adjust: 100%;
-  background: var(--hero-1);
   scroll-padding-top: 110px;
   scroll-behavior: smooth;
 }
@@ -84,6 +85,7 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
+  background: var(--fondo);
   color: var(--tinta);
   font: 400 17px/1.55 var(--fuente);
   letter-spacing: -0.011em;
@@ -120,7 +122,6 @@ h1, h2, h3 { font-weight: 700; line-height: 1.1; letter-spacing: -0.025em; }
   inset: 0;
   z-index: -1;
   overflow: hidden;
-  background: var(--fondo);
   pointer-events: none;
 }
 .fondo span {
