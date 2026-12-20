@@ -65,16 +65,21 @@ búsqueda semántica y se usa la de palabras.
 - Siempre **merge commit** (`--no-ff`), nunca squash ni rebase.
 - Para publicar: PR de `develop` a `main`.
 
-## Despliegue
+## Despliegue (Vercel)
 
-GitHub Actions (`.github/workflows/deploy.yml`) construye la web y la publica
-en GitHub Pages en cada push a `main`. `ci.yml` comprueba la build (y la
-búsqueda semántica) en `develop` y en las PR.
+La web se publica en Vercel con su integración con GitHub. La configuración
+de la build está en `vercel.json` (`npm run build` → `dist/`).
+
+- Push a `main` → despliegue de producción en https://recetario.elcontent.es.
+- Push a `develop` o a cualquier rama, y cada PR → despliegue de vista previa
+  con su propia URL, para revisar antes de publicar.
+- `.github/workflows/ci.yml` comprueba además la build y la búsqueda
+  semántica en `develop` y en las PR.
 
 Configuración, una sola vez:
 
-1. **Settings → Pages → Source: GitHub Actions**.
-2. **Settings → Pages → Custom domain**: `recetario.elcontent.es`, y marcar
-   *Enforce HTTPS* cuando el certificado esté listo.
-3. En el DNS de `elcontent.es`, un registro
-   `CNAME recetario → elcontent.github.io`.
+1. En Vercel: **Add New → Project → Import** `elcontent/recetario`. Vercel
+   lee `vercel.json`, así que no hay que tocar nada; rama de producción `main`.
+2. En el proyecto: **Settings → Domains → Add** `recetario.elcontent.es`.
+3. En el DNS de `elcontent.es`, el registro CNAME de `recetario` que indique
+   Vercel en esa pantalla.

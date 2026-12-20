@@ -8,7 +8,9 @@
   tablas GFM y añadir la cabecera completa con etiquetas útiles para buscar.
   No cambiar el contenido de la receta.
 - Git flow: ramas desde `develop`, merge commit (`--no-ff`) a `develop`;
-  a `main` solo mediante PR de `develop`. Merge a `main` = despliegue.
+  a `main` solo mediante PR de `develop`. Merge a `main` = despliegue en
+  Vercel (integración de Git, configuración en `vercel.json`); el resto de
+  ramas y PR generan vistas previas.
 - La búsqueda semántica usa el mismo modelo en la build
   (`scripts/embeddings.mjs`) y en el navegador (`src/semantica.js`): si se
   cambia, cambiarlo en los dos y revisar los umbrales de `src/app.js` con
