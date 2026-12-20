@@ -142,6 +142,7 @@ function activarSemantico() {
       buscarSemantico = fn;
       pintarEstado();
       if (input.value.trim()) buscar();
+enfocarSiHaceFalta();
     })
     .catch((err) => {
       console.warn("No se pudo cargar la búsqueda semántica:", err);
@@ -164,6 +165,7 @@ function elegirCategoria(slug) {
   categoria = slug;
   for (const c of chips) c.classList.toggle("activo", c.dataset.categoria === slug);
   buscar();
+enfocarSiHaceFalta();
 }
 
 let espera;
@@ -181,7 +183,22 @@ document.addEventListener("keydown", (e) => {
   } else if (e.key === "Escape" && document.activeElement === input) {
     input.value = "";
     buscar();
+enfocarSiHaceFalta();
   }
+});
+
+// El botón «Buscar» de la barra lleva a #buscar: ahí enfocamos el buscador.
+function enfocarSiHaceFalta() {
+  if (location.hash === "#buscar") {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    input.focus({ preventScroll: true });
+  }
+}
+addEventListener("hashchange", enfocarSiHaceFalta);
+document.querySelector(".nav-cta")?.addEventListener("click", (e) => {
+  e.preventDefault();
+  history.replaceState(null, "", "#buscar");
+  enfocarSiHaceFalta();
 });
 
 // --------------------------------------------------------------------- inicio
@@ -197,3 +214,4 @@ if (params.get("q")) {
   activarSemantico();
 }
 buscar();
+enfocarSiHaceFalta();

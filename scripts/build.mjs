@@ -42,6 +42,9 @@ const ICONOS = {
 };
 const ICONO_POR_DEFECTO = "🍽️";
 
+// Categorías para la barra de navegación (se rellena en main).
+let categoriasNav = [];
+
 const CAMPOS_OBLIGATORIOS = ["titulo", "descripcion", "categoria"];
 
 // ---------------------------------------------------------------- utilidades
@@ -161,8 +164,7 @@ function layout({ titulo, descripcion, raiz, cuerpo, scripts = "", claseBody = "
 <meta property="og:url" content="${escapar(canonico)}">
 <link rel="canonical" href="${escapar(canonico)}">
 ${imagen ? `<meta property="og:image" content="${escapar(`${SITIO.url}/imagenes/${imagen}`)}">\n` : ""}
-<meta name="theme-color" content="#f3ece6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#14110f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#8f3416">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="${raiz}favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -175,13 +177,21 @@ ${imagen ? `<meta property="og:image" content="${escapar(`${SITIO.url}/imagenes/
 </head>
 <body class="${claseBody}">
 <div class="fondo" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-<nav class="barra" aria-label="Principal">
-  <a class="marca" href="${raiz}"><span class="marca-logo" aria-hidden="true">J&amp;Y</span> Recetario</a>
-</nav>
+<div class="difuminado-superior" aria-hidden="true"></div>
+<header id="cabecera" class="cabecera">
+  <div class="nav-shell">
+    <a class="marca" href="${raiz}" aria-label="Recetas de Jordi y Yil, inicio"><span class="marca-logo" aria-hidden="true">J&amp;Y</span><span class="marca-texto">Recetas de <strong>Jordi y Yil</strong></span></a>
+    <nav class="nav-central" aria-label="Categorías">
+      ${categoriasNav.map((c) => `<a class="nav-link" href="${raiz}?cat=${c.slug}#recetas">${escapar(c.nombre)}</a>`).join("\n      ")}
+    </nav>
+    <a class="nav-cta" href="${raiz}#buscar">Buscar <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+  </div>
+</header>
 ${cuerpo}
 <footer class="pie">
   <p>Hecho con cariño en nuestra cocina · <a href="${raiz}">${escapar(SITIO.titulo)}</a></p>
 </footer>
+<script src="${raiz}assets/cabecera.js" defer></script>
 ${scripts}
 </body>
 </html>
@@ -205,12 +215,12 @@ function paginaInicio(recetas, categorias) {
     canonico: `${SITIO.url}/`,
     claseBody: "inicio",
     cuerpo: `
-<header class="hero">
+<section class="hero" data-hero>
   <div class="hero-inner">
     <p class="hero-kicker">Recetario de casa</p>
     <h1>Recetas de <span class="nombre">Jordi</span> <span class="junto"><span class="y">y</span> <span class="nombre">Yil</span></span></h1>
     <p class="hero-lema">${escapar(SITIO.lema)}</p>
-    <form class="buscador" role="search" onsubmit="return false">
+    <form class="buscador" id="buscar" role="search" onsubmit="return false">
       <label for="q" class="sr-only">Buscar recetas</label>
       <svg class="buscador-icono" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="q" type="search" autocomplete="off" spellcheck="false"
@@ -219,8 +229,8 @@ function paginaInicio(recetas, categorias) {
     </form>
     <p class="estado-busqueda" id="estado" aria-live="polite"></p>
   </div>
-</header>
-<main class="contenedor">
+</section>
+<main class="contenedor" id="recetas">
   <nav class="chips" aria-label="Categorías">
         <button class="chip activo" type="button" data-categoria="">Todas <span class="chip-n">${recetas.length}</span></button>
         ${chips}
@@ -270,7 +280,7 @@ function paginaReceta(r) {
     imagen: r.imagen,
     claseBody: `receta-pagina cat-${r.categoriaSlug}`,
     cuerpo: `
-<header class="receta-cabecera">
+<section class="hero hero-receta" data-hero>
   <div class="contenedor estrecho">
     <a class="volver" href="${raiz}">← Todas las recetas</a>
     <p class="receta-cat">${r.icono} ${escapar(r.categoria)}</p>
@@ -282,7 +292,7 @@ function paginaReceta(r) {
       <button type="button" class="boton secundario" onclick="window.print()">🖨 Imprimir</button>
     </div>
   </div>
-</header>
+</section>
 <main class="contenedor estrecho">
   ${r.imagen ? `<figure class="receta-foto"><img src="${raiz}imagenes/${escapar(r.imagen)}" alt="${escapar(r.titulo)}"></figure>` : ""}
   <article class="receta receta-panel" data-slug="${r.slug}">
@@ -334,6 +344,7 @@ async function main() {
     porCategoria.set(r.categoriaSlug, c);
   }
   const categorias = [...porCategoria.values()].sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
+  categoriasNav = categorias;
 
   await fs.rm(DIST, { recursive: true, force: true });
   await fs.mkdir(path.join(DIST, "assets"), { recursive: true });
