@@ -83,3 +83,5 @@ Configuración, una sola vez:
 2. En el proyecto: **Settings → Domains → Add** `recetario.elcontent.es`.
 3. En el DNS de `elcontent.es`, el registro CNAME de `recetario` que indique
    Vercel en esa pantalla.
+4. En el proyecto: **Analytics → Enable** para activar Web Analytics (el
+   script ya está en todas las páginas).
