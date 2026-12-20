@@ -177,6 +177,7 @@ ${imagen ? `<meta property="og:image" content="${escapar(`${SITIO.url}/imagenes/
 </head>
 <body class="${claseBody}">
 <div class="fondo" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<div class="difuminado-superior" aria-hidden="true"></div>
 <header id="cabecera" class="cabecera">
   <div class="nav-shell">
     <a class="marca" href="${raiz}" aria-label="Recetas de Jordi y Yil, inicio"><span class="marca-logo" aria-hidden="true">J&amp;Y</span><span class="marca-texto">Recetas de <strong>Jordi y Yil</strong></span></a>
