@@ -1,0 +1,377 @@
+/* Recetas de Jordi y Yil */
+
+:root {
+  --crema: #f6efe4;
+  --papel: #fffaf3;
+  --tinta: #2b2118;
+  --tinta-suave: #6b5b4d;
+  --linea: #e7dccb;
+  --acento: #c2562d;
+  --acento-oscuro: #9c3f1c;
+  --oliva: #6f7a3a;
+  --sombra: 0 1px 2px rgba(43, 33, 24, 0.06), 0 8px 24px rgba(43, 33, 24, 0.08);
+  --radio: 18px;
+  --serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* color de cada categoría (portada de tarjeta y detalles) */
+  --cat-a: #f3d9c4;
+  --cat-b: #e9b894;
+}
+
+.cat-carnes { --cat-a: #f5d3c6; --cat-b: #dc8f73; }
+.cat-masas-y-panes { --cat-a: #f6e6c2; --cat-b: #e2b766; }
+.cat-pescados-y-mariscos { --cat-a: #d4e6ec; --cat-b: #84b4c4; }
+.cat-pasta-y-arroces { --cat-a: #f6e7c8; --cat-b: #d9a95c; }
+.cat-verduras-y-ensaladas { --cat-a: #dfe8c9; --cat-b: #9db167; }
+.cat-sopas-y-cremas { --cat-a: #f0dcc0; --cat-b: #c99a5b; }
+.cat-postres { --cat-a: #f5d9e0; --cat-b: #d999aa; }
+.cat-salsas { --cat-a: #f3d6c9; --cat-b: #c7684a; }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--crema);
+  color: var(--tinta);
+  font: 400 17px/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--acento-oscuro); }
+a:hover { color: var(--acento); }
+
+h1, h2, h3 { font-family: var(--serif); font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.contenedor { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+.contenedor.estrecho { width: min(760px, 100% - 2.5rem); }
+
+/* ------------------------------------------------------------------ portada */
+
+.hero {
+  position: relative;
+  padding: clamp(3.5rem, 9vw, 7rem) 1.25rem clamp(2.5rem, 6vw, 4rem);
+  text-align: center;
+  background:
+    radial-gradient(1200px 400px at 50% -10%, #fbe3cf 0%, transparent 60%),
+    radial-gradient(500px 300px at 10% 110%, #ece3c7 0%, transparent 70%),
+    radial-gradient(500px 300px at 90% 110%, #f2d6c8 0%, transparent 70%),
+    var(--crema);
+  border-bottom: 1px solid var(--linea);
+}
+
+.hero-inner { max-width: 760px; margin: 0 auto; }
+
+.hero-kicker {
+  margin: 0 0 1rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--oliva);
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(2.6rem, 8vw, 5rem);
+  font-weight: 500;
+}
+.hero h1 .nombre { font-weight: 700; color: var(--acento-oscuro); }
+.hero h1 .junto { white-space: nowrap; }
+.hero h1 .y { font-style: italic; font-weight: 500; color: var(--tinta-suave); }
+
+.hero-lema {
+  margin: 1rem auto 2.25rem;
+  max-width: 34ch;
+  font-size: clamp(1.05rem, 2.4vw, 1.25rem);
+  color: var(--tinta-suave);
+}
+
+.buscador {
+  position: relative;
+  display: flex;
+  align-items: center;
+  max-width: 640px;
+  margin: 0 auto;
+  background: var(--papel);
+  border: 1px solid var(--linea);
+  border-radius: 999px;
+  box-shadow: var(--sombra);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.buscador:focus-within {
+  border-color: var(--acento);
+  box-shadow: var(--sombra), 0 0 0 4px rgba(194, 86, 45, 0.15);
+}
+.buscador-icono {
+  flex: none;
+  margin-left: 1.25rem;
+  color: var(--tinta-suave);
+}
+.buscador input {
+  flex: 1;
+  min-width: 0;
+  padding: 1rem 0.9rem;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 1.05rem;
+  color: var(--tinta);
+  outline: none;
+}
+.buscador input::placeholder { color: #a39383; }
+.buscador input::-webkit-search-cancel-button { cursor: pointer; }
+.buscador-atajo {
+  margin-right: 1.1rem;
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--linea);
+  border-radius: 6px;
+  font: 500 0.8rem var(--sans);
+  color: var(--tinta-suave);
+}
+.buscador:focus-within .buscador-atajo { visibility: hidden; }
+
+.estado-busqueda {
+  min-height: 1.5em;
+  margin: 0.9rem 0 0;
+  font-size: 0.9rem;
+  color: var(--oliva);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  margin: 2.25rem 0 1.75rem;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--linea);
+  border-radius: 999px;
+  background: var(--papel);
+  font: 500 0.95rem var(--sans);
+  color: var(--tinta);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.chip:hover { border-color: var(--acento); }
+.chip.activo { background: var(--tinta); border-color: var(--tinta); color: var(--papel); }
+.chip-n { font-size: 0.8rem; opacity: 0.6; }
+
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1.5rem;
+  padding-bottom: 4rem;
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--papel);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  color: inherit;
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgba(43, 33, 24, 0.04);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.tarjeta:hover, .tarjeta:focus-visible { transform: translateY(-3px); box-shadow: var(--sombra); color: inherit; }
+.tarjeta[hidden] { display: none; }
+
+.tarjeta-portada {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.55), transparent 55%),
+    linear-gradient(135deg, var(--cat-a), var(--cat-b));
+}
+.tarjeta-icono {
+  font-size: 3.5rem;
+  filter: drop-shadow(0 6px 10px rgba(43, 33, 24, 0.18));
+  transition: transform 0.25s ease;
+}
+.tarjeta:hover .tarjeta-icono { transform: scale(1.08) rotate(-4deg); }
+
+.tarjeta-cuerpo { display: flex; flex: 1; flex-direction: column; padding: 1.25rem 1.4rem 1.4rem; }
+.tarjeta-cat, .receta-cat {
+  margin: 0 0 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--oliva);
+}
+.tarjeta h2 { margin: 0 0 0.5rem; font-size: 1.4rem; }
+.tarjeta-desc { margin: 0 0 1rem; color: var(--tinta-suave); font-size: 0.95rem; }
+.tarjeta-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  margin: auto 0 0;
+  font-size: 0.85rem;
+  color: var(--tinta-suave);
+}
+
+.vacio { padding: 2rem 0 5rem; text-align: center; color: var(--tinta-suave); }
+
+/* ------------------------------------------------------------------- receta */
+
+.receta-cabecera {
+  padding: 2rem 0 2.5rem;
+  background:
+    radial-gradient(900px 300px at 50% -20%, var(--cat-a), transparent 70%),
+    var(--crema);
+  border-bottom: 1px solid var(--linea);
+}
+.volver { display: inline-block; margin-bottom: 2rem; font-size: 0.95rem; text-decoration: none; }
+.receta-cabecera h1 { margin: 0.25rem 0 0.75rem; font-size: clamp(2.1rem, 6vw, 3.2rem); }
+.receta-desc { margin: 0 0 1.5rem; font-size: 1.15rem; color: var(--tinta-suave); }
+
+.ficha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0 0 1.5rem;
+}
+.ficha div {
+  padding: 0.6rem 1rem;
+  background: var(--papel);
+  border: 1px solid var(--linea);
+  border-radius: 12px;
+}
+.ficha dt { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tinta-suave); }
+.ficha dd { margin: 0; font-weight: 500; }
+
+.acciones { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.boton {
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--tinta);
+  border-radius: 999px;
+  background: var(--tinta);
+  color: var(--papel);
+  font: 500 0.9rem var(--sans);
+  cursor: pointer;
+}
+.boton.secundario { background: transparent; color: var(--tinta); }
+.boton.activo { background: var(--acento); border-color: var(--acento); }
+
+.receta { padding: 1rem 0 2rem; }
+.receta h2 {
+  margin: 2.5rem 0 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--linea);
+  font-size: 1.75rem;
+}
+.receta h3 { margin: 2rem 0 0.75rem; font-size: 1.25rem; color: var(--acento-oscuro); }
+.receta p { margin: 0 0 1rem; }
+.receta strong { font-weight: 600; }
+
+.receta blockquote {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  background: var(--papel);
+  border-left: 4px solid var(--oliva);
+  border-radius: 0 12px 12px 0;
+  color: var(--tinta-suave);
+}
+.receta blockquote p:last-child { margin-bottom: 0; }
+
+.receta ul, .receta ol { margin: 0 0 1.25rem; padding-left: 0; list-style: none; counter-reset: paso; }
+.receta li {
+  position: relative;
+  margin: 0 0 0.5rem;
+  padding: 0.5rem 0.75rem 0.5rem 2.6rem;
+  border-radius: 10px;
+}
+.receta ol > li { counter-increment: paso; }
+.receta ul > li::before, .receta ol > li::before {
+  position: absolute;
+  left: 0.6rem;
+  top: 0.62rem;
+  display: grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.receta ul > li::before { content: ""; border: 2px solid var(--cat-b); }
+.receta ol > li::before { content: counter(paso); background: var(--cat-a); color: var(--tinta); }
+
+.receta table {
+  width: 100%;
+  margin: 0 0 1.25rem;
+  border-collapse: collapse;
+  background: var(--papel);
+  border: 1px solid var(--linea);
+  border-radius: 12px;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+.receta th, .receta td { padding: 0.65rem 1rem; border-bottom: 1px solid var(--linea); text-align: left; }
+.receta th { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tinta-suave); }
+.receta td[align="right"], .receta th[align="right"] { text-align: right; }
+.receta tbody tr:last-child td { border-bottom: 0; }
+
+.marcable { cursor: pointer; transition: background 0.15s, opacity 0.15s; }
+.marcable:hover { background: rgba(255, 250, 243, 0.9); }
+.marcable:focus-visible { outline: 2px solid var(--acento); outline-offset: 1px; }
+.marcable.hecho { opacity: 0.45; text-decoration: line-through; text-decoration-color: var(--tinta-suave); }
+.receta ul > li.hecho::before { content: "✓"; background: var(--cat-b); border-color: var(--cat-b); color: var(--papel); }
+.receta ol > li.hecho::before { content: "✓"; background: var(--cat-b); color: var(--papel); }
+
+.etiquetas { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 4rem; padding: 0; list-style: none; }
+.etiquetas li {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--linea);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  color: var(--tinta-suave);
+}
+
+.error404 { padding: 6rem 0; text-align: center; }
+.error404 h1 { font-size: clamp(2rem, 6vw, 3rem); }
+
+/* --------------------------------------------------------------------- pie */
+
+.pie {
+  padding: 2rem 1.25rem 3rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--tinta-suave);
+  border-top: 1px solid var(--linea);
+}
+.pie a { color: inherit; }
+
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .buscador-atajo { display: none; }
+  .buscador input { font-size: 1rem; padding: 0.9rem 0.75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+@media print {
+  body { background: #fff; font-size: 12pt; }
+  .volver, .acciones, .pie, .etiquetas { display: none; }
+  .receta-cabecera { padding: 0; background: none; border: 0; }
+  .marcable.hecho { opacity: 1; text-decoration: none; }
+  .receta h2 { break-after: avoid; }
+  .receta li, .receta tr { break-inside: avoid; }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "recetario",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Recetas de Jordi y Yil",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs && node scripts/serve.mjs",
+    "probar-busqueda": "node scripts/probar-busqueda.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "4.3.2",
+    "gray-matter": "4.0.3",
+    "marked": "18.4.2"
+  }
+}
