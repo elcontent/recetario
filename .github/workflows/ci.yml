@@ -1,0 +1,37 @@
+# Comprueba que la web se construye (incluida la búsqueda semántica)
+# en cada push a develop o a una rama de trabajo, y en cada PR.
+name: CI
+
+on:
+  push:
+    branches: [develop, "feature/**", "claude/**"]
+  pull_request:
+    branches: [develop, main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Caché del modelo de embeddings
+        uses: actions/cache@v4
+        with:
+          path: .cache/modelos
+          key: modelos-${{ hashFiles('scripts/embeddings.mjs', 'package-lock.json') }}
+
+      - run: npm ci
+
+      - name: Construir la web
+        run: npm run build
+        env:
+          REQUIRE_EMBEDDINGS: "1"
+
+      - name: Probar la búsqueda semántica
+        run: npm run probar-busqueda
