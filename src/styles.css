@@ -23,6 +23,22 @@
   --mancha-2: #ffd27a;
   --mancha-3: #f59ab5;
   --mancha-4: #9fd0ff;
+  --degradado-medio: #f7cfa9;
+
+  /* colores del degradado de fondo */
+  --malla-1: #7a1f2b;   /* granate */
+  --malla-2: #ff8a3d;   /* naranja vivo */
+  --malla-3: #ffc861;   /* ámbar */
+  --malla-4: #d8466e;   /* frambuesa */
+  --malla-5: #ffb199;   /* melocotón */
+  --malla-6: #f49ac1;   /* rosa */
+  --malla-7: #8ec5ff;   /* azul cielo */
+  --malla-8: #9b5cff;   /* violeta */
+  --malla-9: #6fe0c0;   /* menta */
+  --malla-base-1: #6f2412;
+  --malla-base-2: #b2401f;
+  --malla-base-3: #e06a3a;
+  --malla-base-4: #f6c2a0;
 
   --radio: 24px;
 
@@ -57,6 +73,20 @@
     --mancha-2: #7a5410;
     --mancha-3: #6d2a48;
     --mancha-4: #1d4a72;
+    --degradado-medio: #4a2112;
+    --malla-1: #4a0f1c;
+    --malla-2: #b04a17;
+    --malla-3: #9a6a12;
+    --malla-4: #7d1f3f;
+    --malla-5: #8a3a26;
+    --malla-6: #6e2a52;
+    --malla-7: #1c4670;
+    --malla-8: #3f2380;
+    --malla-9: #135c4c;
+    --malla-base-1: #3d140a;
+    --malla-base-2: #6e2613;
+    --malla-base-3: #8a3a1c;
+    --malla-base-4: #3a1b12;
   }
 }
 
@@ -71,12 +101,13 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-/* El fondo del documento es el color de la cabecera: al tirar hacia abajo
-   desde arriba (rebote en iOS/macOS) se ve ese color y no un hueco blanco.
-   El pie usa el mismo color, así que el rebote inferior también encaja. */
+/* Igual que echarraices.es: el documento no tiene un color sólido propio.
+   Safari en iPhone pinta la zona de la barra de estado y de la dirección con
+   el fondo del documento; si es opaco, se ve una franja de color fija. Sin
+   él, el contenido pasa por detrás difuminado. theme-color da el tono de la
+   cabecera al navegador. */
 html {
   -webkit-text-size-adjust: 100%;
-  background: var(--hero-1);
   scroll-padding-top: 110px;
   scroll-behavior: smooth;
 }
@@ -84,6 +115,26 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
+  /* Un único degradado para toda la página: empieza con el color de la
+     cabecera y se va aclarando hacia abajo, con manchas suaves de color
+     para que el vidrio de las tarjetas tenga algo que difuminar. */
+  background-color: var(--fondo);
+  /* Degradado tipo «malla»: manchas de varios colores, de tamaños y
+     posiciones irregulares, sobre una base con cortes desiguales. */
+  background-image:
+    radial-gradient(42vmax 30vmax at 12% 4%, color-mix(in srgb, var(--malla-1) 85%, transparent), transparent 72%),
+    radial-gradient(38vmax 44vmax at 92% 9%, color-mix(in srgb, var(--malla-2) 80%, transparent), transparent 70%),
+    radial-gradient(30vmax 22vmax at 58% 340px, color-mix(in srgb, var(--malla-3) 70%, transparent), transparent 75%),
+    radial-gradient(50vmax 34vmax at 4% 610px, color-mix(in srgb, var(--malla-4) 75%, transparent), transparent 70%),
+    radial-gradient(34vmax 40vmax at 78% 760px, color-mix(in srgb, var(--malla-5) 65%, transparent), transparent 72%),
+    radial-gradient(46vmax 30vmax at 30% 1120px, color-mix(in srgb, var(--malla-6) 75%, transparent), transparent 70%),
+    radial-gradient(36vmax 42vmax at 96% 1480px, color-mix(in srgb, var(--malla-7) 70%, transparent), transparent 70%),
+    radial-gradient(40vmax 28vmax at 18% 1900px, color-mix(in srgb, var(--malla-3) 35%, transparent), transparent 70%),
+    radial-gradient(28vmax 24vmax at 70% 120px, color-mix(in srgb, var(--malla-8) 70%, transparent), transparent 72%),
+    radial-gradient(34vmax 30vmax at 2% 1400px, color-mix(in srgb, var(--malla-9) 55%, transparent), transparent 70%),
+    radial-gradient(30vmax 26vmax at 62% 1750px, color-mix(in srgb, var(--malla-8) 40%, transparent), transparent 72%),
+    linear-gradient(172deg, var(--malla-base-1) 0, var(--malla-base-2) 230px, var(--malla-base-3) 610px, var(--malla-base-4) 980px, var(--fondo) 1650px);
+  background-repeat: no-repeat;
   color: var(--tinta);
   font: 400 17px/1.55 var(--fuente);
   letter-spacing: -0.011em;
@@ -113,34 +164,6 @@ h1, h2, h3 { font-weight: 700; line-height: 1.1; letter-spacing: -0.025em; }
   box-shadow: var(--vidrio-brillo), var(--sombra);
 }
 
-/* ------------------------------------------------------------------- fondo */
-
-.fondo {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  background: var(--fondo);
-  pointer-events: none;
-}
-.fondo span {
-  position: absolute;
-  width: 55vmax;
-  height: 55vmax;
-  border-radius: 50%;
-  filter: blur(80px);
-  opacity: 0.75;
-  animation: flotar 28s ease-in-out infinite alternate;
-}
-.fondo span:nth-child(1) { top: -18vmax; left: -12vmax; background: var(--mancha-1); }
-.fondo span:nth-child(2) { top: -10vmax; right: -18vmax; background: var(--mancha-2); animation-delay: -7s; }
-.fondo span:nth-child(3) { bottom: -22vmax; left: 10vmax; background: var(--mancha-3); opacity: 0.5; animation-delay: -14s; }
-.fondo span:nth-child(4) { bottom: -20vmax; right: -10vmax; background: var(--mancha-4); opacity: 0.45; animation-delay: -21s; }
-
-@keyframes flotar {
-  from { transform: translate3d(0, 0, 0) scale(1); }
-  to { transform: translate3d(6vmax, 4vmax, 0) scale(1.12); }
-}
 
 /* ----------------------------------------------------------------- cabecera */
 
@@ -283,7 +306,6 @@ h1, h2, h3 { font-weight: 700; line-height: 1.1; letter-spacing: -0.025em; }
   isolation: isolate;
   overflow: clip;
   padding: calc(clamp(0.6rem, 1.4vw, 1.1rem) + 64px + clamp(2.5rem, 7vw, 5rem)) 1.25rem clamp(3rem, 7vw, 5.5rem);
-  background: var(--hero);
   color: #fff;
   text-align: center;
 }
@@ -608,13 +630,12 @@ h1, h2, h3 { font-weight: 700; line-height: 1.1; letter-spacing: -0.025em; }
 .pie {
   margin-top: 2rem;
   padding: 2.5rem 1.25rem 3rem;
-  background: var(--hero);
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--tinta-suave);
   text-align: center;
   font-size: 0.9rem;
 }
 .pie p { margin: 0; }
-.pie a { color: #fff; }
+.pie a { color: var(--acento); }
 
 /* Sin backdrop-filter, el vidrio se vuelve más opaco para que se lea bien. */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
@@ -636,7 +657,7 @@ h1, h2, h3 { font-weight: 700; line-height: 1.1; letter-spacing: -0.025em; }
   .hero { padding: 0; background: none; color: #000; }
   .hero .receta-cat, .receta-desc, .ficha dt { color: #555; }
   .ficha div { background: none; border: 1px solid #ddd; box-shadow: none; }
-  .fondo, .difuminado-superior, .cabecera, .volver, .acciones, .pie, .etiquetas { display: none; }
+  .difuminado-superior, .cabecera, .volver, .acciones, .pie, .etiquetas { display: none; }
   .receta-panel, .receta table, .receta blockquote, .ficha div {
     background: none; box-shadow: none; border: 1px solid #ddd;
     -webkit-backdrop-filter: none; backdrop-filter: none;

@@ -176,7 +176,6 @@ ${imagen ? `<meta property="og:image" content="${escapar(`${SITIO.url}/imagenes/
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body class="${claseBody}">
-<div class="fondo" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 <div class="difuminado-superior" aria-hidden="true"></div>
 <header id="cabecera" class="cabecera">
   <div class="nav-shell">
