@@ -23,7 +23,8 @@ raclette es más salado y contundente que el gouda. Por tanto, reduciremos
 ligeramente la cantidad de queso y mantendremos la salsa sin azúcar
 añadido.
 
-> **Queso:** si no tenemos raclette, puede ser gouda.
+> **Queso:** si no tenemos raclette, está la
+> [Edición Gouda](../la-matusalen-15-gouda/), con las cantidades ajustadas.
 
 **Raciones:** 2 hamburguesas  
 **Tiempo total:** 45–50 minutos
@@ -33,7 +34,7 @@ añadido.
 ### Para las hamburguesas
 
 - 2 hamburguesas de Angus (180–200 g cada una)
-- 60–70 g de queso raclette (o gouda)
+- 60–70 g de queso raclette
 - 4–6 lonchas de bacon
 - 2 panes de hamburguesa
 - Sal y pimienta negra
