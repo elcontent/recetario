@@ -25,6 +25,21 @@
   --mancha-4: #9fd0ff;
   --degradado-medio: #f7cfa9;
 
+  /* colores del degradado de fondo */
+  --malla-1: #7a1f2b;   /* granate */
+  --malla-2: #ff8a3d;   /* naranja vivo */
+  --malla-3: #ffc861;   /* ámbar */
+  --malla-4: #d8466e;   /* frambuesa */
+  --malla-5: #ffb199;   /* melocotón */
+  --malla-6: #f49ac1;   /* rosa */
+  --malla-7: #8ec5ff;   /* azul cielo */
+  --malla-8: #9b5cff;   /* violeta */
+  --malla-9: #6fe0c0;   /* menta */
+  --malla-base-1: #6f2412;
+  --malla-base-2: #b2401f;
+  --malla-base-3: #e06a3a;
+  --malla-base-4: #f6c2a0;
+
   --radio: 24px;
 
   /* cabecera de color (y zona de rebote superior del navegador) */
@@ -59,6 +74,19 @@
     --mancha-3: #6d2a48;
     --mancha-4: #1d4a72;
     --degradado-medio: #4a2112;
+    --malla-1: #4a0f1c;
+    --malla-2: #b04a17;
+    --malla-3: #9a6a12;
+    --malla-4: #7d1f3f;
+    --malla-5: #8a3a26;
+    --malla-6: #6e2a52;
+    --malla-7: #1c4670;
+    --malla-8: #3f2380;
+    --malla-9: #135c4c;
+    --malla-base-1: #3d140a;
+    --malla-base-2: #6e2613;
+    --malla-base-3: #8a3a1c;
+    --malla-base-4: #3a1b12;
   }
 }
 
@@ -91,12 +119,21 @@ body {
      cabecera y se va aclarando hacia abajo, con manchas suaves de color
      para que el vidrio de las tarjetas tenga algo que difuminar. */
   background-color: var(--fondo);
+  /* Degradado tipo «malla»: manchas de varios colores, de tamaños y
+     posiciones irregulares, sobre una base con cortes desiguales. */
   background-image:
-    radial-gradient(55vmax 38vmax at 88% 0, rgba(255, 196, 120, 0.5), transparent 70%),
-    radial-gradient(45vmax 45vmax at 8% 980px, color-mix(in srgb, var(--mancha-3) 45%, transparent), transparent 70%),
-    radial-gradient(45vmax 45vmax at 95% 1350px, color-mix(in srgb, var(--mancha-4) 40%, transparent), transparent 70%),
-    radial-gradient(40vmax 40vmax at 30% 1800px, color-mix(in srgb, var(--mancha-2) 35%, transparent), transparent 70%),
-    linear-gradient(180deg, var(--hero-1) 0, var(--hero-2) 300px, var(--hero-3) 520px, var(--degradado-medio) 880px, var(--fondo) 1500px);
+    radial-gradient(42vmax 30vmax at 12% 4%, color-mix(in srgb, var(--malla-1) 85%, transparent), transparent 72%),
+    radial-gradient(38vmax 44vmax at 92% 9%, color-mix(in srgb, var(--malla-2) 80%, transparent), transparent 70%),
+    radial-gradient(30vmax 22vmax at 58% 340px, color-mix(in srgb, var(--malla-3) 70%, transparent), transparent 75%),
+    radial-gradient(50vmax 34vmax at 4% 610px, color-mix(in srgb, var(--malla-4) 75%, transparent), transparent 70%),
+    radial-gradient(34vmax 40vmax at 78% 760px, color-mix(in srgb, var(--malla-5) 65%, transparent), transparent 72%),
+    radial-gradient(46vmax 30vmax at 30% 1120px, color-mix(in srgb, var(--malla-6) 75%, transparent), transparent 70%),
+    radial-gradient(36vmax 42vmax at 96% 1480px, color-mix(in srgb, var(--malla-7) 70%, transparent), transparent 70%),
+    radial-gradient(40vmax 28vmax at 18% 1900px, color-mix(in srgb, var(--malla-3) 35%, transparent), transparent 70%),
+    radial-gradient(28vmax 24vmax at 70% 120px, color-mix(in srgb, var(--malla-8) 70%, transparent), transparent 72%),
+    radial-gradient(34vmax 30vmax at 2% 1400px, color-mix(in srgb, var(--malla-9) 55%, transparent), transparent 70%),
+    radial-gradient(30vmax 26vmax at 62% 1750px, color-mix(in srgb, var(--malla-8) 40%, transparent), transparent 72%),
+    linear-gradient(172deg, var(--malla-base-1) 0, var(--malla-base-2) 230px, var(--malla-base-3) 610px, var(--malla-base-4) 980px, var(--fondo) 1650px);
   background-repeat: no-repeat;
   color: var(--tinta);
   font: 400 17px/1.55 var(--fuente);
