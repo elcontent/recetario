@@ -39,6 +39,7 @@ const ICONOS = {
   "Salsas": "🫙",
   "Desayunos": "🥐",
   "Bebidas": "🍸",
+  "Hamburguesas": "🍔",
 };
 const ICONO_POR_DEFECTO = "🍽️";
 

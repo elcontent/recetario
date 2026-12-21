@@ -98,6 +98,7 @@
 .cat-sopas-y-cremas { --cat-a: #ffdcb0; --cat-b: #e8964a; }
 .cat-postres { --cat-a: #ffd0e2; --cat-b: #ff6fa5; }
 .cat-salsas { --cat-a: #ffc9bc; --cat-b: #e5523a; }
+.cat-hamburguesas { --cat-a: #ffd9a8; --cat-b: #d9772b; }
 
 *, *::before, *::after { box-sizing: border-box; }
 
